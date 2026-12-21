@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-06-22T15:30:49.089439Z",
+  "timestamp": "2026-12-21T23:20:43+00:00",
   "parameters": {
     "n_neurons": 60,
     "n_timesteps": 2000,
@@ -12,11 +12,19 @@
     "silhouette_score": 0.5329,
     "pca_dims_for_90pct_variance": 13,
     "cluster_sizes": {
-      "0": 402,
-      "1": 775,
-      "2": 54,
-      "3": 769
+      "Rest": 775,
+      "Explore": 402,
+      "Active": 769,
+      "Groom": 54
     },
-    "mean_state_dwell_timesteps": 153.8
+    "mean_state_dwell_timesteps": 153.8,
+    "adjusted_rand_index": 0.9793,
+    "timesteps_matched_pct": 99.3,
+    "true_state_sizes": {
+      "Rest": 775,
+      "Explore": 406,
+      "Active": 767,
+      "Groom": 52
+    }
   }
 }

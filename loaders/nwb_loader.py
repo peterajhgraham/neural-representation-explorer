@@ -61,7 +61,7 @@ def _find_nwb_asset(dandiset):
             return asset
     raise RuntimeError(
         f"No .nwb file found in dandiset {dandiset.identifier}. "
-        "Try a different --dandiset value."
+        "Try another one with --dandiset."
     )
 
 
@@ -69,7 +69,7 @@ def _bin_units(nwb, n_timesteps: int):
     if nwb.units is None:
         raise RuntimeError(
             "The selected NWB file has no units table. "
-            "Choose a dandiset with sorted spike data."
+            "Choose a dandiset with sorted spike data, using --dandiset."
         )
 
     units = nwb.units
