@@ -10,6 +10,8 @@ import unittest
 from unittest.mock import patch
 
 import numpy as np
+from sklearn.decomposition import PCA
+from sklearn.metrics import adjusted_rand_score
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
 
@@ -44,6 +46,17 @@ class Recovery(unittest.TestCase):
             labels = match_clusters_to_states(cluster_states(compute_firing_rates(spikes)), truth)
             for state in np.unique(truth):
                 self.assertGreater(np.mean(labels[truth == state] == state), 0.9, (seed, state))
+
+
+    def test_smoothing_is_what_makes_the_states_recoverable(self):
+        """The three numbers in the README's table."""
+        spikes, truth = simulate_spikes()
+        rates = compute_firing_rates(spikes)
+        inputs = {"raw": spikes.T.astype(float), "two components": PCA(2).fit_transform(rates), "rates": rates}
+        score = {name: adjusted_rand_score(truth, cluster_states(x, k=4)) for name, x in inputs.items()}
+        self.assertAlmostEqual(score["raw"], 0.50, delta=0.05)
+        self.assertAlmostEqual(score["two components"], 0.92, delta=0.03)
+        self.assertAlmostEqual(score["rates"], 0.98, delta=0.01)
 
 
 class Pipeline(unittest.TestCase):
