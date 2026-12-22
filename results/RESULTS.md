@@ -1,6 +1,6 @@
 # Pipeline Results
 
-> Auto-generated on 2026-06-22
+> Auto-generated on 2026-12-21
 
 ## Parameters
 
@@ -15,18 +15,20 @@
 
 | Metric | Value |
 |--------|-------|
-| Silhouette score | **0.5329** |
+| Adjusted Rand index vs. true states | **0.9793** |
+| Timesteps matched to the true state | 99.3% |
+| Silhouette score | 0.5329 |
 | PCA dims → 90% variance | 13 |
 | Mean state dwell | 153.8 timesteps |
 
 ## Cluster Distribution
 
-| Cluster | State | Size |
-|---------|-------|------|
-| 0 | Rest | 402 |
-| 1 | Explore | 775 |
-| 2 | Active | 54 |
-| 3 | Groom | 769 |
+| State | Found by K-means | True size |
+|-------|------------------|-----------|
+| Rest | 775 | 775 |
+| Explore | 402 | 406 |
+| Active | 769 | 767 |
+| Groom | 54 | 52 |
 
 ## Neural Manifolds
 
